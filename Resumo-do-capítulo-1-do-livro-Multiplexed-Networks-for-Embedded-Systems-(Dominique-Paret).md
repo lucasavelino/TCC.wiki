@@ -20,3 +20,10 @@ Dois procedimentos de arbitragem se destacam:
 * **CSMA/CA (Carrier Sensor Multiple Access/Collision Avoidance)** que define uma prioridade para as requisições vindas de cada estação e que quando há disputa pelo acesso á rede, a requisição de maior prioridade vence a disputa e é atendida.
 
 O conceito de **latência** é definido como _"o tempo entre o instante que indica o pedido de transmissão e o início real da ação gerada por ele"_.
+
+Em sistemas de tempo-real, apenas um pequeno número de mensagens específicas realmente necessitam de latência garantida e apenas durante intervalos de picos de tráfego.
+
+Para o protocolo CAN foi decido utilizar um princípio de endereçamento baseado no próprio conteúdo da mensagem, que possui duas implicações:
+* A mensagem tem de ser transmitida para todas as outras estações na rede.
+* O processo de seleção da mensagem transmitida é gerenciado pelo que é chamado de filtro de aceitação em cada estação.
+
