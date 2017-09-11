@@ -20,9 +20,9 @@ Como a quantidade de ECU's em um automóvel pode ser muito grande, é inviável 
 
 Através das redes automotivas cada ECU conectada ao barramento tem acesso as informações que permitem executar suas tarefas. As redes automotivas são divididas em 3 categorias de acordo com a taxa de transmissão e funcionalidades, pela _Sociedade de Engenheiros Automotivos (SAE)_:
 
-| Classe  	|        Velocidade       	|                               Aplicação                              	|
-|:-------:	|:-----------------------:	|:--------------------------------------------------------------------:	|
-|    A    	|    menor que 10 kb/s    	| Áudio, ajuste dos espelhos retrovisores, travamento das portas e etc 	|
-|    B    	|  entre 10kb/s e 125kb/s 	|            Dados de sensores, informações do painel e etc.           	|
-|    C    	|    acima de 125 kb/s    	|    Dados em tempo real, dinâmica do veículo, brake by wire e etc.    	|
+| Classe  	|        Velocidade       	|                               Aplicação                              	| Principais Protocolos  	|
+|:-------:	|:-----------------------:	|:--------------------------------------------------------------------:	|------------------------	|
+|    A    	|    menor que 10 kb/s    	| Áudio, ajuste dos espelhos retrovisores, travamento das portas e etc 	| ACP, BEAN, CCD, LIN    	|
+|    B    	|  entre 10kb/s e 125kb/s 	|            Dados de sensores, informações do painel e etc.           	| VAN, J1850, ISO11519-2 	|
+|    C    	|    acima de 125 kb/s    	|    Dados em tempo real, dinâmica do veículo, _brake by wire_ e etc.    	| CAN, J1939, FlexRay    	|
 
