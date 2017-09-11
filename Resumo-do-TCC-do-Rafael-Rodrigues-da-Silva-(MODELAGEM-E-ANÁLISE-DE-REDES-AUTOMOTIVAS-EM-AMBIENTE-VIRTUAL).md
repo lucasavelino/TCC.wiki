@@ -1,0 +1,28 @@
+## Introdução
+
+Os sistemas eletroeletrônicos automotivos são constituídos por sensores, dispositivos auxiliares, atuadores e unidades de controle eletrônico _(ECU)_. E a quantidade média de ECU's presentes nos veículos mais que dobrou nos últimos 10 anos.
+
+Uma rede de comunicação veicular conecta todas as ECU's no mesmo barramento e segue requisitos físicos e de software que possibilitam a troca de informações e a garantia do funcionamento dos sistemas automotivos.
+
+Para o desenvolvimento e implementação de redes automotivas surgiram as ferramentas de simulação que abordam requisitos de hardware e software de um modelo real. Permitindo que o desenvolvedor analise o comportamento da rede baseando-se em parâmetros de desempenho, possibilitando o correto dimensionamento da rede, além da minimização e correção de erros que surgiriam na implementação do sistema físico.
+
+## Objetivo
+
+O trabalho objetiva modelar e analisar através de ferramentas de simulação sistemas de redes automotivas baseados no protocolo CAN _(Controller Area Network)_ e observar o seu comportamento com base nas métricas de desempenho.
+
+## Revisão bibliográfica
+
+Com o avanço da tecnologia presente nos veículos há também o aumento da quantidade de ECU's presentes no sistema automotivo. Com o passar dos anos diversos componentes mecânicos dos automóveis foram sendo substituídos por dispositivos controlados eletrônicamente. Ao passo em que os veículos possuem mais e mais subsistemas integrados, maior o número de unidades de controle e maior tem que ser a capacidade de comunicação da rede.
+
+Como a quantidade de ECU's em um automóvel pode ser muito grande, é inviável que estas estejam interligadas através de conexões ponto-a-ponto. Diante deste cenário surgem as redes de comunicação veicular, no qual existem canais, denominados barramentos, em que diversas ECUs podem estar conectadas mutuamente para transmitir e obter informações necessárias para suas rotinas de funcionamento.
+
+### Redes Automotivas 
+
+Através das redes automotivas cada ECU conectada ao barramento tem acesso as informações que permitem executar suas tarefas. As redes automotivas são divididas em 3 categorias de acordo com a taxa de transmissão e funcionalidades, pela _Sociedade de Engenheiros Automotivos (SAE)_:
+
+| Classe  	|        Velocidade       	|                               Aplicação                              	|
+|:-------:	|:-----------------------:	|:--------------------------------------------------------------------:	|
+|    A    	|    menor que 10 kb/s    	| Áudio, ajuste dos espelhos retrovisores, travamento das portas e etc 	|
+|    B    	|  entre 10kb/s e 125kb/s 	|            Dados de sensores, informações do painel e etc.           	|
+|    C    	|    acima de 125 kb/s    	|    Dados em tempo real, dinâmica do veículo, brake by wire e etc.    	|
+
