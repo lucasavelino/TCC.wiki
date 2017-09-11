@@ -26,3 +26,14 @@ Através das redes automotivas cada ECU conectada ao barramento tem acesso as in
 |    B    	|  entre 10kb/s e 125kb/s 	|            Dados de sensores, informações do painel e etc.           	| VAN, J1850, ISO11519-2 	|
 |    C    	|    acima de 125 kb/s    	|    Dados em tempo real, dinâmica do veículo, _brake by wire_ e etc.    	| CAN, J1939, FlexRay    	|
 
+### Modelo OSI para Redes
+
+|  **Camada**  |                                                                                           **Função**                                                                                           |
+|:------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|   Aplicação  |                                                 Camada mais próxima do usuário, onde o usuário pode requisitar serviços das camadas inferiores.                                                |
+| Apresentação |                                                             Obtém os dados da aplicação e os traduz para a linguagem comum á rede.                                                             |
+|     Seção    |                               Estabelece a comunicação entre emissor e receptor a fim de iniciar, gerenciar e detectar erros durante a transmissão de mensagens.                               |
+|  Transporte  | Recebe os pacotes de camadas superiores e os transmite para a camada de rede, oferecendo métodos para entrega de dados ponto-a-ponto como controle do tamanho dos pacotes e do fluxo de dados. |
+|     Rede     |                                                           Realiza o roteamento dos pacotes e define os endereços de origem e destino.                                                          |
+|    Enlace    |                                        Encapsula os dados em quadros _(frames)_ e  é responsável por detecção de erros durante a transmissão bit-a-bit.                                        |
+|    Física    |                     Define os meios físicos para transmissão e recepção dos bits e especifica alguns parâmetros da rede como tempo de transmissão, cabos, conectores, etc.                     |
