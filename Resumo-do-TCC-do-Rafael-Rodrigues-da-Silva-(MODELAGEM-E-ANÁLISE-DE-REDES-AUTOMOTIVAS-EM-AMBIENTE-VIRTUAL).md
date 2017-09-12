@@ -37,3 +37,18 @@ Através das redes automotivas cada ECU conectada ao barramento tem acesso as in
 |     Rede     |                                                           Realiza o roteamento dos pacotes e define os endereços de origem e destino.                                                          |
 |    Enlace    |                                        Encapsula os dados em quadros _(frames)_ e  é responsável por detecção de erros durante a transmissão bit-a-bit.                                        |
 |    Física    |                     Define os meios físicos para transmissão e recepção dos bits e especifica alguns parâmetros da rede como tempo de transmissão, cabos, conectores, etc.                     |
+
+### Rede CAN
+
+O protocolo CAN _Controller Area Network_ foi criado na década de 80 por Robert Bosh GmbH visando a comunicação entre dispositivo de controle de automóveis. Estima-se que aproximadamente 720 milhões de ECU's baseadas no protocolo CAN sejam comercializadas por ano.
+
+O protocolo CAN especifica apenas as camadas física e enlace do modelo OSI/ISO. A utilização das camadas superiores ficam a cargo do desenvolvedor para ser projetados segundo a necessidade de cada aplicação.
+
+O barramento CAN é composto por dois condutores, geralmente do tipo cabo de par trançado que proporciona a redução de ruídos. Os cabos são denominados _CAN\_H_ e _CAN\_L_ e podem assumir dois níveis lógicos de tensão **dominante** (0) ou **recessivo** (1).
+
+A _dominância de bit_ é um conceito muito importante da utilizado no protocolo CAN e se assemelha a dominância genética onde a presença de um gene dominante inibe o efeito do gene recessivo. O estado do barramento pode ser dominante ou recessivo e é definido pela diferença entre os níveis de tensão dos dois fios. A referência elétrica é de 2.5V que indica o estado recessivo. O estado dominante é representado pelo nível elétrico do fio _CAN\_H_ para 3.5V e o nível reduzido de tensão para 1.5V do fio _CAN\_L_ gerando uma diferença de potencial de 2V que corresponde ao estado dominante. 
+
+No protocolo CAN o método para arbitragem em casos de conflitos de transmissão simultânea se baseia no conceito de CSMA/CD _(Carrier Sensing Multiple Access with Collisiion Detection)_. Se um nó da rede transmite um bit dominante (0) ao mesmo tempo em que outro nó transmite um bit recessivo (1), o bit dominante vence. Isso significa que não existe atraso para as mensagens de mais alta prioridade.
+
+As mensagens no protocolo CAN são encapsuladas em quadros _(frames)_
+
