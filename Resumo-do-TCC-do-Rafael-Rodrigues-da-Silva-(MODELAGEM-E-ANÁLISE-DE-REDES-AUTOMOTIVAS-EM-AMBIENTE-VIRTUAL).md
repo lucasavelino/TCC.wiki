@@ -50,5 +50,23 @@ A _dominância de bit_ é um conceito muito importante da utilizado no protocolo
 
 No protocolo CAN o método para arbitragem em casos de conflitos de transmissão simultânea se baseia no conceito de CSMA/CD _(Carrier Sensing Multiple Access with Collisiion Detection)_. Se um nó da rede transmite um bit dominante (0) ao mesmo tempo em que outro nó transmite um bit recessivo (1), o bit dominante vence. Isso significa que não existe atraso para as mensagens de mais alta prioridade.
 
-As mensagens no protocolo CAN são encapsuladas em quadros _(frames)_
+As mensagens no protocolo CAN são encapsuladas em quadros _(frames)_. Os _frames_ são uma sequência de bits delimitados por campos que designam significados para cada bit em determinada posição e juntos constituem a mensagem. Estes quadros podem ser de quatro tipos diferentes:
+* **_Frame_ de dados** - Encapsula mensagem com dados
+* **_Frame_ de requisição** - Encapsula uma requisição de informação proveniente de outra unidade.
+* **_Frame_ de erro** - É transmitido por uma ECU quando erros são detectados.
+* **_Frame_ de sobrecarga** - É gerado para inserir um tempo a mais entre a transmissão de dois frames consecutivos, a fim de evitar que alguma ECU não esteja pronta pra emitir ou receber os frames enviados.
 
+O _frame_ de dados no protocolo CAN é composto por sete campos principais, sendo que as duas implementações do protocolo CAN se diferem apenas na quantidade de bits do campo de identificação. 
+* **Início do frame** - Consiste em um bit dominante que tem a função de marcar o início da transmissão do quadro. E através dele, todos os nós da rede podem se sincronizar pelo método _hard synchronization_.
+* **Campo de Arbitragem** - Para o formato 2.0A este é composto por 11 bits de identificação seguidos por 1 bit RTR _(Remote Transmission Request bit)_ que indica se o _frame_ é de dados ou requisição, de forma que o bit dominante indica _frame_ de dados, e recessivo _frame_ de requisição. No formato 2.0B este campo contém 29 bits, isto é, após os 11 bits iniciais de identificação há também o bit SRR _(Substitute Remote Request bit)_ que é sempre recessivo para garantir a prioridade para as mensagens no formato padrão em detrimento do formato estendido, o bit IDE _(Identifier Extension bit)_ para determinar o formato do quadro, sendo dominante o _frame_ padrão, mais dezoito bits de identificação e por fim o bit RTR.
+* **Campo de Controle** - Composto por 6 bits, sendo os dois primeiros indefinidos e os quatro últimos guardam o tamanho em _bytes_ do campo de dados.
+* **Campo de Dados** - Contém os valores de magnitude dos parâmetros transmitidos (velocidade, rotação do motor, etc). O tamanho deste campo pode variar de 0 a 8 _bytes_.
+* **Campo CRC _(Cyclic Redundancy Check)_** - Composto por 15 bits para a verificação de redundância cíclica que é responsável pela identificação de erros na transmissão do frame, além de um bit recessivo para indicar o término do campo.
+* **Campo ACK _(Acknowledgment Error Check)_** - Composto por 2 bits, _ACK slot_ e _ACK delimiter_ onde o primeiro atua no momento da recepção de uma mensagem onde para indicar transmissão sem erros o receptor inverte o bit recessivo por um dominante e o segundo é um bit que deve ser sempre recessivo.
+* **Campo de Fim de _Frame_** - Sequência de 7 bits recessivos que indicam fim de _frame_.
+
+O protocolo CAN possui 5 métodos para verificar e corrigir erros de transmissão ou construção de mensagem:
+* **Monitoramento de bit** - A ECU que emitir um bit dominante verifica após a transmissão o estado do barramento e se indicar bit recessivo, houve uma falha na transmissão.
+* **Bit Stuffing** - Após a transmissão de 5 bits consecutivos idênticos o dispositivo emisso obrigatoriamente envia um bit complementar _(stuff bit)_ e cabe ao receptor remover esse bit do _frame_ recebido.
+* **CRC** - Aplica o _Cyclic Redundancy Check_ para detectar erros de consistência dos dados transmitidos.
+* **ACK** - O campo _ACK_ é utilizado para indicar sucesso ou falha na consistência dos dados transmitidos.
