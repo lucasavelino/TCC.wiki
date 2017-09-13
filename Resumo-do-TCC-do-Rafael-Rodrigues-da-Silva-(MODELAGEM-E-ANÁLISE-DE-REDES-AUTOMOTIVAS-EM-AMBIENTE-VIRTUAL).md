@@ -70,3 +70,27 @@ O protocolo CAN possui 5 métodos para verificar e corrigir erros de transmissã
 * **Bit Stuffing** - Após a transmissão de 5 bits consecutivos idênticos o dispositivo emisso obrigatoriamente envia um bit complementar _(stuff bit)_ e cabe ao receptor remover esse bit do _frame_ recebido.
 * **CRC** - Aplica o _Cyclic Redundancy Check_ para detectar erros de consistência dos dados transmitidos.
 * **ACK** - O campo _ACK_ é utilizado para indicar sucesso ou falha na consistência dos dados transmitidos.
+
+### SAE J1939
+
+O padrão define J1939 define as outras camadas do modelo OSI que não são implementadas pelo protocolo CAN. São práticas recomendadas para padronizar a interconexão  entre ECU's em veículos comerciais, como ônibus, camninhões etc.
+
+Algumas características em destaque do padrão são:
+* Protocolo CAN na camada física
+* Identificador estendido de 29 bits
+* Taxa de transmissão de 250 kbits/s
+* Comunicação _peer-to-peer_ ou _broadcast_
+
+Existem uma série de documentos que descrevem a implementação de cada uma das camadas do modelo OSI para o padrão SAE J1939.
+
+O modelo das mensagens no padrão é baseado no CAN 2.0B, e as mensagens também são dividas em quadros. O campo identificador é composto por PGN (número de grupo de parâmetros), endereço da ECU transmissora e prioridade do _frame_. 
+
+Os grupos de parâmetros PG é o mecanismo que permite reunir parâmetros distintos em um mesmo grupo e transmiti-los em um mesmo quadro. Estes grupos são identificados pelo PGN.
+
+No padrão os 3 primeiros são os mais significativos da mensagem e definem a prioridade do quadros entre os PGNs descritos pela J1939, não substituindo o mecanismo de prioridade do protocolo CAN. O Campo seguinte guarda o PGN e identifica o conteúdo do quadro. O campo _Data Page_ expande o número de PG's representadas. Os campos _PDU format_ e _Specific_ possuem dois cenários:
+* **_PDU format_ >= 240** - Mensagem _broadcast_, _PDU Specific_ se refere a extensão do grupo destinatário.
+* **_PDU format_ < 239 ** - Mensagem _peer-to-peer_, _PDU Specific_ contém o endereço da ECU destinatária.
+
+O último campo _Source Address_ identifica a ECU transmissora.
+
+O SAE J1939/71 é o documento que especifica a camada de aplicação do padrão. Este documento contém informações para implementação da rede como PGNs, taxas de transmissão, etc. Os parâmetros nos quadros são identificados por um SPN _Suspect Parameter Number_ que é um conjunto de especificações do parâmetro.
