@@ -89,7 +89,7 @@ Os grupos de parâmetros PG é o mecanismo que permite reunir parâmetros distin
 
 No padrão os 3 primeiros são os mais significativos da mensagem e definem a prioridade do quadros entre os PGNs descritos pela J1939, não substituindo o mecanismo de prioridade do protocolo CAN. O Campo seguinte guarda o PGN e identifica o conteúdo do quadro. O campo _Data Page_ expande o número de PG's representadas. Os campos _PDU format_ e _Specific_ possuem dois cenários:
 * **_PDU format_ >= 240** - Mensagem _broadcast_, _PDU Specific_ se refere a extensão do grupo destinatário.
-* **_PDU format_ < 239 ** - Mensagem _peer-to-peer_, _PDU Specific_ contém o endereço da ECU destinatária.
+* **_PDU format_ < 239** - Mensagem _peer-to-peer_, _PDU Specific_ contém o endereço da ECU destinatária.
 
 O último campo _Source Address_ identifica a ECU transmissora.
 
