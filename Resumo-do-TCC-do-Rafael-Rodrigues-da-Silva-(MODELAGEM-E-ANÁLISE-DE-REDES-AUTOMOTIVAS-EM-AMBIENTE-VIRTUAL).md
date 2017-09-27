@@ -94,3 +94,65 @@ No padrão os 3 primeiros são os mais significativos da mensagem e definem a pr
 O último campo _Source Address_ identifica a ECU transmissora.
 
 O SAE J1939/71 é o documento que especifica a camada de aplicação do padrão. Este documento contém informações para implementação da rede como PGNs, taxas de transmissão, etc. Os parâmetros nos quadros são identificados por um SPN _Suspect Parameter Number_ que é um conjunto de especificações do parâmetro.
+
+### Parâmetros importantes de configuração de Redes CAN
+
+| **Nome**                                | **Descrição**                                                      |
+|-----------------------------------------|--------------------------------------------------------------------|
+| Formato do _frame_                      | Formato padrão (CAN2.0A) ou Formato estendido (CAN2.0B)            |
+| Número de mensagens                     | Número total de mensagens de dados que trafegam pela rede          |
+| Tipo de mensagem                        | Periódica ou aperiódica                                            |
+| Taxa de transmissão                     | Valor da taxa de transmissão de dados pelo barramento              |
+| Período ou tempo de amostragem          | Intervalo de tempo entre transmissões consecutivas de uma mensagem |
+| Esquema de prioridade                   | Prioridade de acesso das mensagens que trafegam pelo barramento    |
+| Tamanho do campo de dados das mensagens | Quantidade de bits de dados (campo de dados) de uma dada mensagem  |
+
+### Parâmetros importantes de desempenho de Redes CAN
+
+| **Nome**                                 | **Descrição**                                                                                    |
+|------------------------------------------|--------------------------------------------------------------------------------------------------|
+| Tempo de transmissão                     | Tempo entre o início da transmissão de uma mensagem e o recebimento da mesma                     |
+| Tempo de resposta total                  | Tempo total de leitura ou transmissão de mensagens de todos os dispositivos da rede              |
+| Taxa de utilização                       | Porcentagem utilizada pela comunicação de dados em relação à capacidade total de uma rede        |
+| Número de mensagens enviadas e recebidas | Relação entre os números de mensagens enviadas e recebidas pelos nós da rede                     |
+| Cumprimento de _deadline_                | Verifica-se o cumprimento do requisito de tempo de cada mensagem                                 |
+| Número de mensagens no _buffer_          | Monitoramento do número de mensagens nos _buffers_ de recepção e transmissão de cada ECU da rede |
+
+### Benefícios da Simulação de redes automotivas
+
+A simulação de redes automotivas traz benefícios que impactam na redução de custos tanto no desenvolvimento quanto na fase de avaliação de sistemas de comunicação veicular. Dentre esses benefícios, estão:
+
+* Permite simular a comunicação entre múltiplas ECUs e em diferentes protocolos (CAN, LIN, etc).
+* Avaliação dos canais de comunicação, verificando integridade dos sinais.
+* Análise dos parâmetros de desempenho de uma rede.
+* Permite avaliar o carregamento no barramento.
+* Adquire-se conhecimento de situações críticas de carregamento, e com esses dados possibilita que seja projetado um contorno para essas situações.
+* Reutilização de mecanismos abordados em simulações posteriores
+* Integração total ou parcial entre nós reais e virtuais.
+* Possibilita correção de falhas na implementação e cumprimento dos requisitos pelas ECUs.
+
+### Desafios na simulação de redes automotivas
+
+* Necessidade de hardwares específicos e seus respectivos drivers para integração de ECUs reais à simulação.
+* Dificuldade na simulação de funções que envolvem controle como ABS, ESP, controle de tração e etc.
+
+### Ferramentas de simulação de redes automotivas
+
+Existem diversas ferramentas. Estas permite simular o comportamento de uma rede veicular real com diversas ECUs, controlar a rede de forma a analisar o comportamento da rede para eventos específicos como acelerar, frear, etc. Além de permitirem uma análise de desempenho da rede.
+
+**CANoe**
+----------------
+É uma ferramenta proprietária criada pela companhia alemã _Vector_. Tem por objetivo o desenvolvimento, teste e análise de redes automotivas e ECUs individuais através da simulação.
+
+**Bus Master**
+----------------
+É uma ferramenta desenvolvida em conjunto por _ETAS_ e _Robert Bosch Engineering and Business Solutions (RBEI)_ que permite projeto, monitoramento, análise e simulação de redes automotivas. É um software de código aberto, livre para contribuições de pesquisadores, estudantes, indústrias entre outros que tenham interesse em adicionar ou gerenciar funcionalidades a esta aplicação que é desenvolvida em uma arquitetura modular. Suas principais funcionalidades são:
+
+* Integração de hardwares conectados ao computador para simulação e monitoramento da rede.
+* Compatível com diversos tipos de protocolo: CAN 2.0A e 2.0B, FlexRay, LIN, etc.
+* Mensagens em formato decimal ou hexadecimal.
+* Monitoramento de erros ocorridos ao longo da transmissão.
+* Filtros para exibição de _frames_ específicos para o usuário.
+* Mensagens podem ser destacadas e analisadas individualmente utilizando o _timestamp_.
+* Definição de cores específicas para _frames_ por _IDs_.
+* Atende parcialmente as métricas de desempenho.
