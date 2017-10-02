@@ -1,1 +1,7 @@
-### Texto vem aqui
+Com o avanço da tecnologia presente nos veículos há um consequente aumento do número de unidades de controle eletrônicas (ECUs) presentes nos sistemas automotivos. Nos dias atuais, carros populares podem chegar a ter presentes em sua rede veicular mais de 20 ECUs. Com isso, cresce também em complexidade a rede de comunicação automotiva que interconecta todas essas unidades.
+
+Para o desenvolvimento de redes cada vez mais robustas e escaláveis, existe a necessidade de uma forte etapa de simulação através de softwares que sejam capaz de testar o comportamento das redes veiculares em situações normais e extremas, além de possibilitar integração entre diferentes plataformas (computadores e placas de teste embarcadas menos poderosas) e alcançar dessa forma um desempenho em simulação mais próximo do real.
+
+A experiência com essas ferramentas agrega muito aos estudantes das engenharias eletrônica e automotiva ao passo que permite aos alunos o contato com ambientes de simulação usado por desenvolvedores da área no mundo todo. Entretanto, apesar de existirem ferramentas gratuitas como o BusMaster, as opções de plataformas de teste embarcadas suportadas por esses softwares se limita a poucos modelos desenvolvidos por empresas especialistas no ramo, como a Vector, e de custo muito elevado para ser adquirido pelos estudantes.
+
+Portanto, este trabalho objetiva integrar a uma dessas ferramentas de simulação gratuitas de redes automotivas uma plataforma embarcada acessível e de baixo custo, que possa ser adotada na disciplina de eletrônica veicular permitindo um nível de simulação que se aproxima mais das condições reais de operação dessas redes.
